@@ -11,7 +11,7 @@ import { UsersModule } from './users/users.module';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'mariadb',
-        host: config.get<string>('db_type'),
+        host: config.get<string>('db_host'),
         port: config.get<number>('db_port'),
         username: config.get<string>('db_user'),
         password: config.get<string>('db_password'),
