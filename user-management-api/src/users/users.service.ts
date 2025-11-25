@@ -42,7 +42,7 @@ export class UsersService {
     }
 
   // Supprime un utilisateur par id
-    async remove(id: number): Promise<void> {
+    async remove(id:): Promise<void> {
         const result = await this.usersRepository.delete(id);
             if (result.affected === 0) {
             throw new NotFoundException(`User with id ${id} not found`);
