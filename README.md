@@ -18,6 +18,11 @@ Pour installer npm, consultez https://docs.npmjs.com/cli/v8/commands/npm-install
 - Installation de MariaDB: 
 Pour installer MariaDB, consultez https://mariadb.com/docs
 
+- Pour créer une table dans MariadB vous pouvez faire la commmande suivante:
+```bash 
+mysql -u root -p < DDB.sql
+```
+
 - Installation de NestJs: 
 Pour installer NestJs , consultez https://docs.nestjs.com
 
