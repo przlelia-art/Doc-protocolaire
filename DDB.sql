@@ -4,7 +4,8 @@ CREATE DATABASE IF NOT EXISTS user_management;
 USE user_management;
 
 -- table user: information des utilisateurs
-CREATE TABKE IF NOT EXISTS Users (
+CREATE TABLE IF NOT EXISTS Users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     name VARCHAR(50) NOT NULL,
     mail VARCHAR(100) NOT NULL UNIQUE,
