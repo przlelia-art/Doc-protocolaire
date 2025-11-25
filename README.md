@@ -51,6 +51,12 @@ db_name=your_database_name
 Il faut juste que pour le .env vous rentrez vos variables à vous.
 Et, le projet est maintenant prêt à être lancé.
 
+- Pour pouvoir documenter notre API, nous allons utiliser swagger, pour l'installer vous pouvez faire la commande suivante:
+```bash
+npm install @nestjs/swagger swagger-ui-express
+```
+Son utilisation permet de tester directement les endpoints (GET, POST, PATCH, DELETE) depuis le navigateur. Et, de voir les paramètres, réponses et codes d’erreur.
+
 # Lancement du projet
 - Il faut s'assurer qu'on est dans le dosseier du projet NestJS('user-management-api') et que le fichier '.env' soit correctement configuré.
 
@@ -59,5 +65,4 @@ Et, le projet est maintenant prêt à être lancé.
 npm run start:dev
 ```
 
-- On vérifie que le serveur fonctionne pour tester l'API: 
-http://localhost:3000/
+- Puis pour lancer l'API on peut utiliser la commande http://localhost:3000/api, puisqu'au préalable on aura installé swagger.
