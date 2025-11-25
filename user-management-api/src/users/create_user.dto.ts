@@ -6,7 +6,7 @@ export class CreateUserDto {
     @IsNotEmpty({ message: 'Le prénom est obligatoire' })
     @IsString({ message: 'Le prénom doit être une chaîne de caractères' })
     @MaxLength(100, { message: 'Le prénom ne peut pas dépasser 100 caractères' })
-    firstName: string;
+    first_name: string;
 
     @ApiProperty({ description: 'Nom de l’utilisateur', maxLength: 100 })
     @IsNotEmpty({ message: 'Le nom est obligatoire' })
@@ -29,5 +29,5 @@ export class CreateUserDto {
     @ApiPropertyOptional({ description: 'Date de naissance de l’utilisateur (optionnelle)', type: String, format: 'date' })
     @IsOptional()
     @IsDateString({}, { message: 'La date de naissance doit être une date valide' })
-    birthDate?: string;
+    birth_date?: string;
 }
