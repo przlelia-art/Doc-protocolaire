@@ -6,7 +6,7 @@ export class User {
     id: number;
 
     @Column({ name: 'first_name', length: 100 })
-    firstName: string; // Prénom de l'utilisateur
+    first_name: string; // Prénom de l'utilisateur
 
     @Column({ name: 'name', length: 100 })
     name: string; // Nom de famille de l'utilisateur
@@ -20,7 +20,7 @@ export class User {
     password: string;
 
     @Column({ name: 'birth_date', type: 'date', nullable: true })
-    birthDate: string; // Date de naissance (optionnelle)
+    birth_date: string; // Date de naissance (optionnelle)
 
     // Date de création automatique
     @CreateDateColumn({
