@@ -26,3 +26,33 @@ Pour installer NestJs , consultez https://docs.nestjs.com
 nest new user-management-api
 cd user-management-api
 ```
+
+- Configuration du fichier .env
+Avant de lancer le projet, on créé un fichier .env à la racine du projet. 
+Un modèle sera fourni dans .env.example.
+Dans un premier temps, il faut dupliquer le fichier .env_example:
+```bash
+cp .env_example .env
+```
+Exemple du .env_example:
+```env
+db_type=mariadb
+db_host=localhost
+db_port=3000
+db_user=your_user
+db_password=your_password
+db_name=your_database_name
+```
+Il faut juste que pour le .env vous rentrez vos variables à vous.
+Et, le projet est maintenant prêt à être lancé.
+
+# Lancement du projet
+- Il faut s'assurer qu'on est dans le dosseier du projet NestJS('user-management-api') et que le fichier '.env' soit correctement configuré.
+
+- Pour lancer le projet il faut faire la commande suivante:
+```bash 
+npm run start:dev
+```
+
+- On vérifie que le serveur fonctionne pour tester l'API: 
+http://localhost:3000/
