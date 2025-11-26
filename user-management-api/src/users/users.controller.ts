@@ -1,76 +1,76 @@
-import { Controller, Get, Post, Patch, Delete, Param, Body, Query, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, Query } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { User } from './users.entity';
 import { CreateUserDto } from './create_user.dto';
 import { UpdateUserDto } from './UpdateUsers.dto';
-import { ApiTags, ApiOperation, ApiResponse, ApiQuery, ApiParam, ApiBody } from '@nestjs/swagger';
+import { UserResponseDto } from './users-reponse.dto';
+import { plainToInstance } from 'class-transformer';
 
-@ApiTags('users') // Regroupe toutes les routes de ce contrôleur dans Swagger sous le label "users"
-@Controller('users') // Préfixe toutes les routes avec /users
+// UsersController gère toutes les routes HTTP liées aux utilisateurs
+// Toutes les routes commencent par /users grâce au décorateur @Controller('users')
+@Controller('users')
 export class UsersController {
-    constructor(private readonly usersService: UsersService) {} // Injection du service qui contient la logique métier
+    // Injection du service UsersService pour gérer la logique métier
+    constructor(private readonly usersService: UsersService) {}
 
-    // Récupérer tous les utilisateurs
-    @Get()
-    @ApiOperation({ summary: 'Récupère tous les utilisateurs avec pagination optionnelle' })
-    @ApiQuery({ name: 'limit', required: false, description: 'Nombre maximum de résultats', type: Number })
-    @ApiQuery({ name: 'offset', required: false, description: 'Décalage pour la pagination', type: Number })
-    @ApiResponse({ status: 200, description: 'Liste des utilisateurs', type: [User] })
-    findAll(
+    // GET /users?limit=&offset=
+    // Récupère tous les utilisateurs avec option de pagination
+    // @param limit - nombre maximum de résultats
+    // @param offset - décalage pour la pagination
+@Get()
+async findAll(
     @Query('limit') limit?: string,
     @Query('offset') offset?: string
-    ): Promise<User[]> {
-    // Convertit les paramètres de requête en nombres si ils existent
+): Promise<UserResponseDto[]> {
     const parsedLimit = limit ? Number(limit) : undefined;
     const parsedOffset = offset ? Number(offset) : undefined;
-    // Appelle le service pour récupérer les utilisateurs
-        return this.usersService.findAll(parsedLimit, parsedOffset);
+
+    // On récupère les utilisateurs depuis le service
+    const users = await this.usersService.findAll(parsedLimit, parsedOffset);
+
+    // On transforme les entités User en UserResponseDto pour ne jamais renvoyer le mot de passe
+    return users.map(user => plainToInstance(UserResponseDto, user));
     }
 
-  // Récupérer un utilisateur par ID
-    @Get(':id')
-    @ApiOperation({ summary: 'Récupère un utilisateur spécifique par son ID' })
-    @ApiParam({ name: 'id', description: 'ID de l’utilisateur', type: Number })
-    @ApiResponse({ status: 200, description: 'Utilisateur trouvé', type: User })
-    @ApiResponse({ status: 404, description: 'Utilisateur non trouvé' })
-    async findOne(@Param('id', ParseIntPipe) id: number): Promise<User> {
-    // Appelle le service pour récupérer un utilisateur par ID
-        return this.usersService.findOneOrFail(id);
+// GET /users/:id
+// Récupère un utilisateur par son ID
+// @param id - ID de l'utilisateur
+@Get(':id')
+async findOne(@Param('id') id: string): Promise<UserResponseDto> {
+    const user = await this.usersService.findOneOrFail(Number(id));
+    return plainToInstance(UserResponseDto, user);
     }
 
-    // Créer un nouvel utilisateur
-    @Post()
-    @ApiOperation({ summary: 'Crée un nouvel utilisateur' })
-    @ApiBody({ type: CreateUserDto })
-    @ApiResponse({ status: 201, description: 'Utilisateur créé avec succès', type: User })
-    create(@Body() userData: CreateUserDto): Promise<User> {
-    // Passe les données au service qui va créer l’utilisateur en base
-        return this.usersService.create(userData);
+// POST /users
+// Crée un nouvel utilisateur
+// Utilise CreateUserDto pour valider les champs name et email
+// @param userData - données de création de l'utilisateur
+@Post()
+async create(@Body() userData: CreateUserDto): Promise<UserResponseDto> {
+    const user = await this.usersService.create(userData);
+    return plainToInstance(UserResponseDto, user);
     }
 
-    // Mettre à jour un utilisateur
-    @Patch(':id')
-    @ApiOperation({ summary: 'Met à jour un utilisateur existant (modifications partielles possibles)' })
-    @ApiParam({ name: 'id', description: 'ID de l’utilisateur à modifier', type: Number })
-    @ApiBody({ type: UpdateUserDto })
-    @ApiResponse({ status: 200, description: 'Utilisateur mis à jour', type: User })
-    @ApiResponse({ status: 404, description: 'Utilisateur non trouvé' })
-    update(
-    @Param('id', ParseIntPipe) id: number,
+// PATCH /users/:id
+// Met à jour partiellement un utilisateur
+// @param id - ID de l'utilisateur à modifier
+// @param updateData - données à mettre à jour (optionnelles)
+@Patch(':id')
+async update(
+    @Param('id') id: string,
     @Body() updateData: UpdateUserDto
-    ): Promise<User> {
-    // Appelle le service pour mettre à jour l’utilisateur existant
-        return this.usersService.update(id, updateData);
+): Promise<UserResponseDto> {
+    const user = await this.usersService.update(Number(id), updateData);
+    return plainToInstance(UserResponseDto, user);
     }
 
-    // Supprimer un utilisateur
-    @Delete(':id')
-    @ApiOperation({ summary: 'Supprime un utilisateur par son ID' })
-    @ApiParam({ name: 'id', description: 'ID de l’utilisateur à supprimer', type: Number })
-    @ApiResponse({ status: 204, description: 'Utilisateur supprimé avec succès' })
-    @ApiResponse({ status: 404, description: 'Utilisateur non trouvé' })
-    async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    // Appelle le service pour supprimer l’utilisateur
-        return this.usersService.remove(id);
+// DELETE /users/:id
+// Supprime un utilisateur par son ID
+// @param id - ID de l'utilisateur à supprimer
+@Delete(':id')
+async remove(@Param('id') id: string): Promise<{ message: string }> {
+    await this.usersService.remove(Number(id));
+    // On renvoie un message clair pour confirmer la suppression
+    return { message: `User with id ${id} deleted successfully` };
     }
 }
+
