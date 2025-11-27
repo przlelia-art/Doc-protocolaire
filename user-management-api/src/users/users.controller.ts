@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Patch, Delete, Param, Body, Query, NotFoundException } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { CreateUserDto } from './create_user.dto';
-import { UpdateUserDto } from './UpdateUsers.dto';
-import { UserResponseDto } from './users-response.dto';
+import { CreateUserDto } from './dto/create_user.dto';
+import { UpdateUserDto } from './dto/UpdateUsers.dto';
+import { UserResponseDto } from './dto/users-response.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery, ApiBody } from '@nestjs/swagger';
 
 @ApiTags('users') // Regroupe tous les endpoints de ce controller sous l'onglet "users" dans Swagger
