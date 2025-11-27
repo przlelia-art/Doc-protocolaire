@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsString, IsEmail, MaxLength, Length, IsOptional, IsDateString, } from 'class-validator';
-import { IsDateInPast } from '../../validators/is-date-in-past.validator'
+import { IsDateInPast } from '../validators/is-date-in-past.validator'
 
 // DTO utilisé pour la création d'un utilisateur
 export class CreateUserDto {
