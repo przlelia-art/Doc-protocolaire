@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@nestjs/mapped-types": "^2.1.0",
+    "@nestjs/typeorm": "^11.0.0",
+    "mysql2": "^3.15.3",
+    "typeorm": "^0.3.27"
+  }
+}
